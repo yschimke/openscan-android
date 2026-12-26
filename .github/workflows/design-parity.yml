@@ -32,6 +32,10 @@ jobs:
       # :openscan-components module still has an android target to configure);
       # the candidate itself renders on the CMP desktop (Skiko) backend.
       - uses: ./.github/actions/setup
+        with:
+          coo-maven-url: ${{ vars.COO_MAVEN_URL }}
+          coo-maven-user: ${{ vars.COO_MAVEN_USER }}
+          coo-maven-token: ${{ secrets.COO_MAVEN_TOKEN }}
 
       - name: Install compose-preview CLI
         uses: yschimke/compose-ai-tools/.github/actions/install@v0.16.39
