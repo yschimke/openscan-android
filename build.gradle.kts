@@ -19,6 +19,18 @@ subprojects {
     }
 }
 
+// Robolectric downloads its android-all runtime jars when tests start, outside Gradle and from Maven
+// Central by default, which answers busy CI runners with 429. Send it to Google's copy instead.
+subprojects {
+    tasks.withType<Test>().configureEach {
+        systemProperty("robolectric.dependency.repo.id", "MavenCentralGoogleMirror")
+        systemProperty(
+            "robolectric.dependency.repo.url",
+            "https://maven-central.storage-download.googleapis.com/maven2",
+        )
+    }
+}
+
 // Wires .githooks/ as the repository's hooks directory. One-time bootstrap:
 // `./gradlew installGitHooks`.
 tasks.register<Exec>("installGitHooks") {
